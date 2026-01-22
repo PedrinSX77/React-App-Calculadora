@@ -34,7 +34,7 @@ Uma calculadora simples feita com **React**, com suporte a operações básicas 
 ### Instalação e execução
 ```bash
 # clonar
-git clone https://github.com/PedrinSX777/React-App-Calculadora.git
+git clone https://github.com/PedrinSX77/React-App-Calculadora.git
 
 # entrar na pasta
 cd React-App-Calculadora
