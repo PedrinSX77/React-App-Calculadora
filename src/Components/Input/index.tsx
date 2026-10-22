@@ -1,6 +1,10 @@
 import {InputContainer} from "./style";
 
-const Input = ({value}) => {
+interface InputProps{
+    value: number | string;
+}
+
+const Input = ({value} : InputProps) => {
   return (
     <InputContainer>
       <input disabled value={value} />

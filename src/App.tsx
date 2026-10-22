@@ -1,15 +1,15 @@
-import './Components/Button';
 import Button from './Components/Button';
 import Input from './Components/Input';
 import { useState } from 'react';
 import { Container, Content, Row } from './styles';
 
+type OperationType = '+' | '-' | 'x' | '/' | null;
 
 const App = () => {
 
   const [currentNumber, setCurrentNumber] = useState('0');
   const [firstNumber, setFirstNumber] = useState("0");
-  const [operation, setOperation] = useState(null);
+  const [operation, setOperation] = useState<OperationType>(null);
 
   const expression =
   firstNumber !== '0' && operation
@@ -20,10 +20,10 @@ const App = () => {
     setCurrentNumber('0');
     setFirstNumber('0');
   }
-  const handleAddNumber = (number) => {
+  const handleAddNumber = (number : string) => {
     setCurrentNumber(prev => `${prev === '0' ? '' : prev}${number}`);
   }
-  const handleSetOperation = (op) => {
+  const handleSetOperation = (op : OperationType) => {
     if (firstNumber === '0') {
       setFirstNumber(currentNumber);
       setCurrentNumber('0');
@@ -92,34 +92,34 @@ const App = () => {
       setFirstNumber('0');
     }
   }
+
   return (
     <Container>
       <Content>
-        <Input value={expression}>
-        </Input>
+        <Input value={expression} />
         <Row>
-          <Button label="x" onClick={() => handleSetOperation("x")}></Button>
-          <Button label="/" onClick={() => handleSetOperation('/')}></Button>
-          <Button label="AC" onClick={() => handleOnClear()}></Button>
-          <Button label="."></Button>
+          <Button label="AC" variant="action" onClick={handleOnClear} />
+          <Button label="/" variant="operator" onClick={() => handleSetOperation('/')} />
+          <Button label="x" variant="operator" onClick={() => handleSetOperation("x")} />
+          <Button label="-" variant="operator" onClick={() => handleSetOperation('-')} />
         </Row>
         <Row>
-          <Button label="7" onClick={() => handleAddNumber("7")}></Button>
-          <Button label="8" onClick={() => handleAddNumber("8")}></Button>
-          <Button label="9" onClick={() => handleAddNumber("9")}></Button>
-          <Button label="-" onClick={() => handleSetOperation('-')}></Button>
+          <Button label="7" onClick={() => handleAddNumber("7")} />
+          <Button label="8" onClick={() => handleAddNumber("8")} />
+          <Button label="9" onClick={() => handleAddNumber("9")} />
+          <Button label="+" variant="operator" onClick={() => handleSetOperation('+')} />
         </Row>
         <Row>
-          <Button label="4" onClick={() => handleAddNumber("4")}></Button>
-          <Button label="5" onClick={() => handleAddNumber("5")}></Button>
-          <Button label="6" onClick={() => handleAddNumber("6")}></Button>
-          <Button label="+" onClick={() => handleSetOperation('+')}></Button>
+          <Button label="4" onClick={() => handleAddNumber("4")} />
+          <Button label="5" onClick={() => handleAddNumber("5")} />
+          <Button label="6" onClick={() => handleAddNumber("6")} />
+          <Button label="=" variant="equal" onClick={handleEqual} />
         </Row>
         <Row>
-          <Button label="1" onClick={() => handleAddNumber("1")}></Button>
-          <Button label="2" onClick={() => handleAddNumber("2")}></Button>
-          <Button label="3" onClick={() => handleAddNumber("3")}></Button>
-          <Button label="=" onClick={() => handleEqual()}></Button>
+          <Button label="1" onClick={() => handleAddNumber("1")} />
+          <Button label="2" onClick={() => handleAddNumber("2")} />
+          <Button label="3" onClick={() => handleAddNumber("3")} />
+          <Button label="0" onClick={() => handleAddNumber("0")} />
         </Row>
       </Content>
     </Container>

@@ -1,65 +1,83 @@
-# 📟 Calculadora React Simples
+# 📟 Calculadora Moderna em React & TypeScript
 
-Uma calculadora simples feita com **React**, com suporte a operações básicas e exibição da expressão completa na tela.
+Uma calculadora moderna desenvolvida com **React**, **TypeScript** e **styled-components**, focada em boas práticas de tipagem estática, design moderno (Dark Neumorphic/Glassmorphism) e previsibilidade de fluxo.
+
+---
+
+## 🎨 Demonstração & Design
+* Interface moderna com tema escuro e cantos arredondados;
+* Botões com microinterações de clique e variantes visuais (operadores em destaque, botão de reset e números);
+* Visor digital embutido com tipografia limpa e responsiva.
+
+---
 
 ## ✅ Funcionalidades
-- Digitação de números
-- Operações:
+- **Entrada Numérica:** Digitação contínua e concatenação segura de valores.
+- **Operações Suportadas:**
   - Soma (`+`)
   - Subtração (`-`)
   - Multiplicação (`x`)
   - Divisão (`/`)
-- Exibe a expressão completa (ex: `12 + 3`)
-- Botão **AC** para limpar
-- Resultado com `=`
+- **Expressão Dinâmica:** Visualização em tempo real da conta sendo montada (ex: `12 + 3`).
+- **Limpeza Rápida:** Botão `AC` (*All Clear*) para resetar o estado.
+- **Resultado Preciso:** Cálculo instantâneo ao acionar `=`.
 
-## 🧠 O que aprendi nesse projeto
-- Componentes React e passagem de props (`Button`, `Input`)
-- Estado com `useState` (número atual, primeiro número e operação)
-- Fluxo de calculadora:
-  - armazenar primeiro número → escolher operação → digitar segundo número → calcular
-- Renderização derivada: a expressão exibida é montada a partir do estado
+---
+
+## 🧠 Aprendizados & TypeScript Aplicado
+- **Contratos com Interfaces:** Tipagem estrita de props dos componentes ([`ButtonProps`](file:///C:/Users/pedro/IdeaProjects/React-App-Calculadora/src/Components/Button/index.tsx) e [`InputProps`](file:///C:/Users/pedro/IdeaProjects/React-App-Calculadora/src/Components/Input/index.tsx)) com propriedades opcionais (`?`).
+- **Union Types Literais:** Restrição de operadores via tipo (`type OperationType = '+' | '-' | 'x' | '/' | null;`), eliminando erros de digitação em tempo de compilação.
+- **Tipagem de Hooks Genéricos:** Gerenciamento seguro de estado com `useState<OperationType>(null)`.
+- **Tipagem no Styled Components:** Criação de variantes de botões usando props transitórias tipadas (`$variant`).
+- **Tratamento de Nulos no DOM:** Asserção de tipo `as HTMLElement` na montagem do React 18+.
+
+---
 
 ## 🛠️ Tecnologias
-- React
-- JavaScript
-- styled-components
+- **React 19**
+- **TypeScript 5**
+- **styled-components**
+- **Create React App**
 
-## ▶️ Como rodar o projeto
+---
+
+## ▶️ Como Rodar o Projeto
 
 ### Pré-requisitos
-- Node.js 18+ (recomendado)
-- npm **ou** pnpm
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- `npm` ou `yarn`
 
-### Instalação e execução
+### Instalação e Execução
 ```bash
-# clonar
+# 1. Clonar o repositório
 git clone https://github.com/PedrinSX77/React-App-Calculadora.git
 
-# entrar na pasta
+# 2. Entrar na pasta do projeto
 cd React-App-Calculadora
 
-# instalar dependências
+# 3. Instalar as dependências
 npm install
 
-# rodar
-npm run dev
+# 4. Executar em modo de desenvolvimento
+npm start
 ```
 
-Abra no navegador o link que aparecer (geralmente http://localhost:5173).
+Abra no navegador em [http://localhost:3000](http://localhost:3000).
 
-## 📁 Estrutura do projeto (resumo)
+---
+
+## 📁 Estrutura do Projeto
 ```
 src/
-  Components/
-    Button/
-      index.js
-      style.js
-    Input/
-      index.js
-      style.js
-  App.js
-  global.js
-  index.js
-  styles.js
-  ```
+├── Components/
+│   ├── Button/
+│   │   ├── index.tsx      # Componente de botão tipado
+│   │   └── style.ts       # Estilos e variantes de botões
+│   └── Input/
+│       ├── index.tsx      # Visor da calculadora tipado
+│       └── style.js       # Estilos do visor
+├── App.tsx                # Lógica principal, estados e layout
+├── global.js              # Reset e fontes globais
+├── index.tsx              # Ponto de entrada React + TypeScript
+└── styles.js              # Layout do gabinete e grid
+```
